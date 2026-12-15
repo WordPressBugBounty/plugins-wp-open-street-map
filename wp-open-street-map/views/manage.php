@@ -18,33 +18,26 @@
 
 
 
-	<label for=""><?php esc_html_e('Name:', 'wp-open-street-map') ?></label> <input type="text" name="name" value="<?php echo $map->name ? esc_attr($map->name) : 'WP OSM' ?>" /><br />
+	<p>
+		<label for=""><?php esc_html_e('Name:', 'wp-open-street-map') ?></label> <input type="text" name="name" value="<?php echo $map->name ? esc_attr($map->name) : 'WP OSM' ?>" />
+	</p>
 
 
+	<p>
+		<label for=""><?php esc_html_e('Width:', 'wp-open-street-map') ?></label> <input type="text" name="width" id="wp_osm_width" value="<?php echo $map->width ? esc_attr($map->width) : '100%' ?>" />
+	</p>
 
-	<label for=""><?php esc_html_e('Width:', 'wp-open-street-map') ?></label> <input type="text" name="width" id="wp_osm_width" value="<?php echo $map->width ? esc_attr($map->width) : '100%' ?>" /><br />
+	<p>
+		<label for=""><?php esc_html_e('Height:', 'wp-open-street-map') ?></label> <input type="text" name="height" id="wp_osm_height" value="<?php echo $map->height ? esc_attr($map->height) : '500px' ?>" />
+	</p>
 
+	<input type="hidden" name="zoom" id="wp_osm_zoom" value="<?php echo (int)$map->zoom ?>" />
 
+	<input type="hidden" name="latitude" id="wp_osm_latitude" value="<?php echo (int)$map->latitude ?>"/>
 
-	<label for=""><?php esc_html_e('Height:', 'wp-open-street-map') ?></label> <input type="text" name="height" id="wp_osm_height" value="<?php echo $map->height ? esc_attr($map->height) : '500px' ?>" /><br />
-
-
-
-	<input type="text" name="zoom" id="wp_osm_zoom" value="<?php echo (int)$map->zoom ?>" style="display: none" />
-
-
-
-	<input type="text" name="latitude" id="wp_osm_latitude" value="<?php echo (int)$map->latitude ?>" style="display: none" />
-
-
-
-	<input type="text" name="longitude" id="wp_osm_longitude" value="<?php echo (int)$map->longitude ?>" style="display: none" />
-
-
+	<input type="hidden" name="longitude" id="wp_osm_longitude" value="<?php echo (int)$map->longitude ?>" />
 
 	<p><strong class="notice notice-warning"><?php esc_html_e('Need to center your map automatically? Look at', 'wp-open-street-map') ?> <a href="https://www.info-d-74.com/en/produit/wp-openstreetmap-pro-plugin-wordpress/" target="_blank">WP OpenStreetMap Pro</a></strong></p>
-
-
 
 	<input type="submit" value="Save map settings" class="button button-primary" /> <a href="<?php echo esc_url(admin_url('admin.php?page=wp_openstreetmaps')); ?>" class="button button-secondary"><?php esc_html_e('Back to maps list', 'wp-open-street-map') ?></a>
 
@@ -55,8 +48,6 @@
 	<strong><?php esc_html_e('Add a new marker', 'wp-open-street-map') ?></strong>
 
 	<?php $icons = array('marker', 'airport', 'bus', 'market', 'restaurant', 'parking', 'hotel', 'gazstation', 'highway', 'warning'); ?>
-
-
 
 	<div class="name_line">
 
@@ -80,25 +71,19 @@
 
 	</div>
 
+	<p>
+		<label for=""><?php esc_html_e('Name:', 'wp-open-street-map') ?></label> <input type="text" name="name" id="wp_osm_name" />
+	</p>
 
-
-	<label for=""><?php esc_html_e('Name:', 'wp-open-street-map') ?></label> <input type="text" name="name" id="wp_osm_name" /><br />
-
-
-
-	<label for=""><?php esc_html_e('Description:', 'wp-open-street-map') ?></label> <textarea name="description" id="wp_osm_description"></textarea><br />
+	<p>
+		<label for=""><?php esc_html_e('Description:', 'wp-open-street-map') ?></label> <textarea name="description" id="wp_osm_description"></textarea>
+	</p>
 
 	<p><strong class="notice notice-warning"><?php esc_html_e('Need advanced editor? Look at', 'wp-open-street-map') ?> <a href="https://www.info-d-74.com/en/produit/wp-openstreetmap-pro-plugin-wordpress/" target="_blank">WP OpenStreetMap Pro</a></strong></p>
 
-
-
 	<p><strong class="important"><?php esc_html_e('Click on the map where you want to put the marker', 'wp-open-street-map') ?></strong></p>
 
-
-
 </form>
-
-
 
 <?php if(isset($_GET['saved'])) : ?>
 
@@ -176,9 +161,9 @@
 
 						}
 
-						echo '<br /><label>'.esc_html__('Name:', 'wp-open-street-map').'</label><input type="text" name="icon_name[]" value="'.esc_attr($marker->name).'" /><br />
+						echo '<p><label>'.esc_html__('Name:', 'wp-open-street-map').'</label><input type="text" name="icon_name[]" value="'.esc_attr($marker->name).'" /></p>
 
-						<label>'.esc_html__('Description:', 'wp-open-street-map').' </label><textarea name="icon_description[]">'.esc_html($marker->description).'</textarea><br />
+						<p><label>'.esc_html__('Description:', 'wp-open-street-map').' </label><textarea name="icon_description[]">'.esc_html($marker->description).'</textarea></p>
 
 						<input type="submit" class="button button-primary" value="'.esc_html__('Save marker', 'wp-open-street-map').'" />
 

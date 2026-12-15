@@ -4,7 +4,7 @@
 
 Plugin Name: WP Open Street Map
 Plugin URI: 
-Version: 1.50
+Version: 1.51
 Description: Create map with marker on Open Street Map 
 Author: InfoD74
 Author URI: https://www.info-d-74.com/en/shop/
@@ -20,6 +20,15 @@ define('WP_OSM_DEFAULT_MAP_WIDTH', '100%');
 define('WP_OSM_DEFAULT_MAP_HEIGHT', '500px');
 define('WP_OSM_DEFAULT_MAP_ZOOM', 2);
 
+//litespeed exclue ol.js minifiing (cause error)
+if ( is_plugin_active('litespeed-cache/litespeed-cache.php') ) {
+
+	add_filter( 'litespeed_optimize_js_excludes', function ( $e ) {
+	    $e[] = 'ol.js';
+	    return $e;
+	});
+
+}
 
 register_activation_hook( __FILE__, 'wp_openstreetmap_install' );
 
